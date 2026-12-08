@@ -1,0 +1,50 @@
+{
+ "updated": "2026-12-08T19:56+00:00",
+ "sources": [
+  {
+   "source": "BPSC",
+   "ok": false,
+   "error": "HTTPSConnectionPool(host='www.bpsc.bihar.gov.in', port=443): Max retries exceeded with url: / (Caused by NameResolutionE"
+  },
+  {
+   "source": "BSSC",
+   "ok": true,
+   "new": 0
+  },
+  {
+   "source": "CSBC Bihar Police",
+   "ok": true,
+   "new": 24
+  },
+  {
+   "source": "BTSC",
+   "ok": true,
+   "new": 3
+  },
+  {
+   "source": "Bihar Sarkar Portal",
+   "ok": true,
+   "new": 3
+  },
+  {
+   "source": "Patna High Court",
+   "ok": true,
+   "new": 15
+  },
+  {
+   "source": "SSC",
+   "ok": true,
+   "new": 0
+  },
+  {
+   "source": "IBPS",
+   "ok": false,
+   "error": "HTTPSConnectionPool(host='www.ibps.in', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLError(1, '[SS"
+  },
+  {
+   "source": "NCS Portal",
+   "ok": true,
+   "new": 1
+  }
+ ]
+}
