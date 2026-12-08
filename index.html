@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bihar Sarkari Naukri Tracker</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f2f5f9;--card:#fff;--ink:#12213a;--mute:#5d6b82;--line:#d9e0ea;--accent:#0b57d0;--new:#b42318;--newbg:#fde8e6}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1522;--card:#17202f;--ink:#e8edf5;--mute:#93a1b8;--line:#2a3649;--accent:#7ab0ff;--new:#ffb4a8;--newbg:#4a1f1a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans Devanagari",system-ui,sans-serif}
+main{max-width:820px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:8px 0 2px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:.9rem}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+input[type=search],select{padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
+input[type=search]{flex:1;min-width:180px}
+label{display:flex;gap:6px;align-items:center;font-size:.95rem}
+ul{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+li{padding:12px 14px;border-bottom:1px solid var(--line)}
+li:last-child{border:0}
+li a{color:var(--accent);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+li a:hover,li a:focus-visible{text-decoration:underline}
+.meta{color:var(--mute);font-size:.85rem;margin-top:2px}
+.new{background:var(--newbg);color:var(--new);font-size:.75rem;font-weight:700;padding:1px 7px;border-radius:99px;margin-right:6px}
+.warn{margin-top:16px;font-size:.85rem;color:var(--mute)}
+.empty{padding:24px;text-align:center;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<h1>Bihar Sarkari Naukri Tracker</h1>
+<p class="sub" id="upd">Data load ho raha hai…</p>
+<div class="bar">
+  <input type="search" id="q" placeholder="Khojein: accountant, clerk, भर्ती…" aria-label="Khojein">
+  <select id="src" aria-label="Department"><option value="">Sabhi departments</option></select>
+  <label><input type="checkbox" id="rel" checked> Sirf commerce/accounts related</label>
+</div>
+<ul id="list"></ul>
+<p class="warn" id="warn"></p>
+<p class="warn">Ye links official sites se automatically nikale gaye hain. Apply karne se pehle official notice (PDF) khud padhein; galti ho sakti hai.</p>
+</main>
+<script>
+let V=[],S={};
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function isNew(v){return !v.seed&&(Date.now()-new Date(v.first_seen))<2*864e5}
+function render(){
+  const q=$("q").value.toLowerCase(),src=$("src").value,rel=$("rel").checked;
+  const rows=V.filter(v=>(!src||v.source===src)&&(!rel||v.relevant)&&(!q||v.title.toLowerCase().includes(q)));
+  $("list").innerHTML=rows.length?rows.map(v=>`<li>${isNew(v)?'<span class="new">NAYA</span>':''}<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title)}</a><div class="meta">${esc(v.source)} · mila: ${v.first_seen}</div></li>`).join(""):'<li class="empty">Koi vacancy nahi mili. Filter badal kar dekhein.</li>';
+}
+Promise.all([fetch("data/vacancies.json").then(r=>r.json()),fetch("data/status.json").then(r=>r.json())]).then(([v,s])=>{
+  V=v;S=s;
+  $("upd").textContent="Aakhri update: "+new Date(s.updated).toLocaleString("en-IN")+" · "+v.length+" links";
+  [...new Set(v.map(x=>x.source))].sort().forEach(n=>$("src").add(new Option(n,n)));
+  const bad=s.sources.filter(x=>!x.ok).map(x=>x.source);
+  if(bad.length)$("warn").textContent="Ye sites abhi load nahi hui: "+bad.join(", ");
+  render();
+}).catch(()=>{$("upd").textContent="Abhi koi data nahi hai. GitHub Actions me 'Update jobs' ek baar chalayein."});
+["q","src","rel"].forEach(i=>$(i).addEventListener("input",render));
+</script>
+</body>
+</html>
