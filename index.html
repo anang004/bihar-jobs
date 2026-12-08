@@ -6,60 +6,123 @@
 <title>Bihar Sarkari Naukri Tracker</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap">
 <style>
-:root{--bg:#f2f5f9;--card:#fff;--ink:#12213a;--mute:#5d6b82;--line:#d9e0ea;--accent:#0b57d0;--new:#b42318;--newbg:#fde8e6}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1522;--card:#17202f;--ink:#e8edf5;--mute:#93a1b8;--line:#2a3649;--accent:#7ab0ff;--new:#ffb4a8;--newbg:#4a1f1a}}
+:root{--bg:#f2f5f9;--card:#fff;--ink:#12213a;--mute:#5d6b82;--line:#d9e0ea;--accent:#0b57d0;--ok:#146c2e;--okbg:#def5e5;--chk:#8a5a00;--chkbg:#fff1cc;--new:#b42318;--newbg:#fde8e6}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1522;--card:#17202f;--ink:#e8edf5;--mute:#93a1b8;--line:#2a3649;--accent:#7ab0ff;--ok:#8fe0a5;--okbg:#17402a;--chk:#ffd37a;--chkbg:#4a3a0e;--new:#ffb4a8;--newbg:#4a1f1a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans Devanagari",system-ui,sans-serif}
-main{max-width:820px;margin:0 auto;padding:20px 16px 48px}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
 h1{font-size:1.5rem;margin:8px 0 2px}
-.sub{color:var(--mute);margin:0 0 16px;font-size:.9rem}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
-input[type=search],select{padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
+.sub{color:var(--mute);margin:0 0 14px;font-size:.9rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:12px}
+.panel b{display:block;margin-bottom:6px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar+.bar{margin-top:10px}
+input[type=search],input[type=date],select{padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
 input[type=search]{flex:1;min-width:180px}
-label{display:flex;gap:6px;align-items:center;font-size:.95rem}
-ul{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--card)}
-li{padding:12px 14px;border-bottom:1px solid var(--line)}
-li:last-child{border:0}
-li a{color:var(--accent);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
-li a:hover,li a:focus-visible{text-decoration:underline}
+label{display:flex;gap:6px;align-items:center;font-size:.92rem}
+ul.list{list-style:none;margin:12px 0 0;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+ul.list>li{padding:12px 14px;border-bottom:1px solid var(--line)}
+ul.list>li:last-child{border:0}
+a.t{color:var(--accent);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+a.t:hover,a.t:focus-visible{text-decoration:underline}
 .meta{color:var(--mute);font-size:.85rem;margin-top:2px}
-.new{background:var(--newbg);color:var(--new);font-size:.75rem;font-weight:700;padding:1px 7px;border-radius:99px;margin-right:6px}
-.warn{margin-top:16px;font-size:.85rem;color:var(--mute)}
-.empty{padding:24px;text-align:center;color:var(--mute)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:99px;margin:0 4px 4px 0;background:var(--line);color:var(--ink)}
+.ok{background:var(--okbg);color:var(--ok)}.chk{background:var(--chkbg);color:var(--chk)}.new{background:var(--newbg);color:var(--new)}
+.why{font-size:.85rem;color:var(--mute);margin:6px 0 0;padding-left:18px}
+.msg{padding:20px;text-align:center;color:var(--mute)}
+.warn{margin-top:14px;font-size:.85rem;color:var(--mute)}
 </style>
 </head>
 <body>
 <main>
 <h1>Bihar Sarkari Naukri Tracker</h1>
 <p class="sub" id="upd">Data load ho raha hai…</p>
-<div class="bar">
-  <input type="search" id="q" placeholder="Khojein: accountant, clerk, भर्ती…" aria-label="Khojein">
-  <select id="src" aria-label="Department"><option value="">Sabhi departments</option></select>
-  <label><input type="checkbox" id="rel" checked> Sirf commerce/accounts related</label>
+<div class="panel">
+  <b>Meri details (sirf is browser me save hoti hain)</b>
+  <div class="bar">
+    <label>Janm tithi <input type="date" id="dob"></label>
+    <label>Category <select id="cat"><option>OBC</option><option>UR</option></select></label>
+    <label>Qualification <select id="pg"><option value="0">Graduate (B.Com / any)</option><option value="1">Post-graduate (M.Com)</option></select></label>
+  </div>
 </div>
-<ul id="list"></ul>
+<div class="bar">
+  <input type="search" id="q" placeholder="Khojein: accountant, clerk…" aria-label="Khojein">
+  <select id="mode" aria-label="Dikhayein"><option value="1">Meri eligibility wale</option><option value="2">Sirf pakke eligible</option><option value="0">Sab vacancies</option></select>
+  <select id="typ" aria-label="Job type"><option value="">Sarkari + Contract + Private</option><option value="government">Sarkari</option><option value="contract">Contract</option><option value="private">Private</option></select>
+  <label><input type="checkbox" id="bih"> Sirf Bihar</label>
+</div>
+<ul class="list" id="list"></ul>
 <p class="warn" id="warn"></p>
-<p class="warn">Ye links official sites se automatically nikale gaye hain. Apply karne se pehle official notice (PDF) khud padhein; galti ho sakti hai.</p>
+<p class="warn">Details AI se notice PDF padhkar nikali gayi hain, galti ho sakti hai. Apply karne se pehle official notice khud padhein.</p>
 </main>
 <script>
-let V=[],S={};
 const $=id=>document.getElementById(id);
-const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function isNew(v){return !v.seed&&(Date.now()-new Date(v.first_seen))<2*864e5}
+let V=[],S={};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const U=()=>({dob:$("dob").value,cat:$("cat").value,pg:$("pg").value});
+function years(a,b){let y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth();if(m<0||(m===0&&b.getDate()<a.getDate()))y--;return y}
+function judge(p,n,u){
+  let st="ok";const why=[];
+  const bad=m=>{st="no";why.push("✗ "+m)},chk=m=>{if(st!=="no")st="check";why.push("? "+m)};
+  if(!u.dob)chk("apni janm tithi bharein");else{
+    const age=years(new Date(u.dob),n.age_cutoff?new Date(n.age_cutoff):new Date());
+    const mx=u.cat==="OBC"?(p.age_max_obc??p.age_max_ur):p.age_max_ur;
+    if(p.age_min!=null&&age<p.age_min)bad(`umar kam (${age} saal, min ${p.age_min})`);
+    else if(mx==null)chk("umar seema notice me dekhein");
+    else if(age>mx)bad(`umar zyada (${age} saal, max ${mx})`);
+    else why.push(`✓ umar ${age} saal (max ${mx})`);
+  }
+  const l=p.qual_level;
+  if(l==="10th"||l==="12th")why.push("✓ qualification: "+l);
+  else{
+    if(l==="graduate")why.push("✓ graduate");
+    else if(l==="postgraduate")u.pg==="1"?why.push("✓ post-graduate"):bad("post-graduate chahiye");
+    else if(l==="professional")bad("professional degree chahiye");
+    else chk("qualification dekhein");
+    if(p.qual_discipline==="other")bad("alag stream chahiye");
+    else if(p.qual_discipline==="unknown")chk("stream dekhein");
+  }
+  return{st,why,p}
+}
 function render(){
-  const q=$("q").value.toLowerCase(),src=$("src").value,rel=$("rel").checked;
-  const rows=V.filter(v=>(!src||v.source===src)&&(!rel||v.relevant)&&(!q||v.title.toLowerCase().includes(q)));
-  $("list").innerHTML=rows.length?rows.map(v=>`<li>${isNew(v)?'<span class="new">NAYA</span>':''}<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title)}</a><div class="meta">${esc(v.source)} · mila: ${v.first_seen}</div></li>`).join(""):'<li class="empty">Koi vacancy nahi mili. Filter badal kar dekhein.</li>';
+  const u=U(),q=$("q").value.toLowerCase(),mode=+$("mode").value,typ=$("typ").value,bih=$("bih").checked;
+  const today=new Date(new Date().toDateString());
+  let rows=[];
+  for(const v of V){
+    const n=v.notice;if(!n||!n.is_vacancy)continue;
+    if(n.last_date&&new Date(n.last_date)<today)continue;
+    const r=(n.posts||[]).map(p=>judge(p,n,u)).filter(x=>x.st!=="no"||mode===0);
+    if(!r.length)continue;
+    const best=r.some(x=>x.st==="ok")?"ok":"check";
+    if(mode===2&&best!=="ok")continue;
+    const isBih=/bihar|patna|बिहार/i.test([n.location,v.source,v.url].join(" "));
+    if(bih&&!isBih)continue;
+    if(typ&&n.job_type!==typ)continue;
+    const names=r.map(x=>x.p.name).join(" ");
+    if(q&&!(names+" "+n.department+" "+v.title).toLowerCase().includes(q))continue;
+    rows.push({v,n,r,best,isBih});
+  }
+  rows.sort((a,b)=>b.isBih-a.isBih||(a.best==="ok"?0:1)-(b.best==="ok"?0:1)||(a.n.last_date||"9").localeCompare(b.n.last_date||"9"));
+  $("list").innerHTML=rows.length?rows.map(({v,n,r,best,isBih})=>{
+    const eligible=r.filter(x=>x.st==="ok"),show=(eligible.length?eligible:r).slice(0,3);
+    const jt={government:"Sarkari",contract:"Contract",private:"Private"}[n.job_type]||"Sarkari";
+    return `<li><span class="tag ${best}">${best==="ok"?"Pakka eligible":"Check karein"}</span><span class="tag">${jt}</span>${isBih?'<span class="tag">Bihar</span>':""}${!v.seed&&(Date.now()-new Date(v.first_seen))<2*864e5?'<span class="tag new">NAYA</span>':""}
+    <div><a class="t" href="${esc(v.url)}" target="_blank" rel="noopener">${esc(n.department||v.source)}: ${esc(show.map(x=>x.p.name).join(", "))}</a></div>
+    <div class="meta">${esc(v.source)} · last date: ${n.last_date||"notice dekhein"}${n.location?" · "+esc(n.location):""}${n.apply_url?` · <a href="${esc(n.apply_url)}" target="_blank" rel="noopener">Apply link</a>`:""}</div>
+    <ul class="why">${show[0].why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></li>`}).join(""):'<li class="msg">Abhi koi match nahi mila. Details bharein ya filter badal kar dekhein.</li>';
 }
 Promise.all([fetch("data/vacancies.json").then(r=>r.json()),fetch("data/status.json").then(r=>r.json())]).then(([v,s])=>{
   V=v;S=s;
-  $("upd").textContent="Aakhri update: "+new Date(s.updated).toLocaleString("en-IN")+" · "+v.length+" links";
-  [...new Set(v.map(x=>x.source))].sort().forEach(n=>$("src").add(new Option(n,n)));
-  const bad=s.sources.filter(x=>!x.ok).map(x=>x.source);
-  if(bad.length)$("warn").textContent="Ye sites abhi load nahi hui: "+bad.join(", ");
+  const done=v.filter(x=>x.notice).length;
+  $("upd").textContent=`Aakhri update: ${new Date(s.updated).toLocaleString("en-IN")} · ${v.length} notices, ${done} padhe gaye`;
+  const w=[];
+  if(!s.api)w.push("Details nikalne ke liye ANTHROPIC_API_KEY abhi nahi judi hai.");
+  const bad=s.sources.filter(x=>!x.ok).map(x=>x.source);if(bad.length)w.push("Ye sites load nahi hui: "+bad.join(", "));
+  $("warn").textContent=w.join(" ");
   render();
-}).catch(()=>{$("upd").textContent="Abhi koi data nahi hai. GitHub Actions me 'Update jobs' ek baar chalayein."});
-["q","src","rel"].forEach(i=>$(i).addEventListener("input",render));
+}).catch(()=>{$("upd").textContent="Abhi koi data nahi hai. GitHub Actions me 'Update jobs' chalayein."});
+try{const m=JSON.parse(localStorage.me||"{}");if(m.dob)$("dob").value=m.dob;if(m.cat)$("cat").value=m.cat;if(m.pg)$("pg").value=m.pg}catch(e){}
+["dob","cat","pg","q","mode","typ","bih"].forEach(i=>$(i).addEventListener("input",()=>{try{localStorage.me=JSON.stringify(U())}catch(e){}render()}));
 </script>
 </body>
 </html>
