@@ -1,5 +1,41 @@
 [
  {
+  "id": "d3bfe2e39e44866b",
+  "title": "Online Application",
+  "url": "https://bpsconline.bihar.gov.in/candidate/login",
+  "source": "BPSC",
+  "first_seen": "2026-12-08",
+  "seed": false,
+  "relevant": false
+ },
+ {
+  "id": "73f24dcd81ce2bc6",
+  "title": "Facility to Candidates to update data in Profile Tab in Online Application System.",
+  "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/NB-2025-06-10-01.pdf",
+  "source": "BPSC",
+  "first_seen": "2026-12-08",
+  "seed": false,
+  "relevant": false
+ },
+ {
+  "id": "6516e6b65f92bdbf",
+  "title": "Advertisements",
+  "url": "https://bpsc.bihar.gov.in/advertisement/",
+  "source": "BPSC",
+  "first_seen": "2026-12-08",
+  "seed": false,
+  "relevant": false
+ },
+ {
+  "id": "e0d54bbaaaa191f6",
+  "title": "Advertisement",
+  "url": "https://bpsc.bihar.gov.in/",
+  "source": "BPSC",
+  "first_seen": "2026-12-08",
+  "seed": false,
+  "relevant": false
+ },
+ {
   "id": "7fac7c1323bad577",
   "title": "Important Notice: Regarding Rebuttal of Fake News Related to Prohibition Constable, Jail Warder & Mobile Squad Constable Recruitment",
   "url": "https://csbc.bihar.gov.in/Advt/Notice-03-2025-Rebuttal-FakeNews-16-06-2026.pdf",
