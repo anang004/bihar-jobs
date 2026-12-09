@@ -47,8 +47,67 @@ def is_pdf(u):
     return u.lower().split("?")[0].endswith(".pdf")
 
 
-def extract(pdf_bytes):
-    text = "\n".join((p.extract_text() or "") for p in PdfReader(io.BytesIO(pdf_bytes)).pages[:8])[:14000]
+MON = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
+DATE = r"(\d{1,2})[\s./-]+(\d{1,2}|[A-Za-z]{3,9})[\s./,-]+(\d{4})"
+
+
+def pdf_text(b):
+    return "\n".join((p.extract_text() or "") for p in PdfReader(io.BytesIO(b)).pages[:8])[:14000]
+
+
+def _d(m):
+    try:
+        mo = int(m.group(2)) if m.group(2).isdigit() else MON[m.group(2)[:3].lower()]
+        return dt.date(int(m.group(3)), mo, int(m.group(1))).isoformat()
+    except Exception:
+        return None
+
+
+def parse_rules(text, title, source):
+    """Free mode: bina AI ke, shabdon ke pattern se details nikalta hai (kam sateek, par muft)."""
+    t = " ".join(text.split())
+    low = t.lower()
+    if len(t) < 200 or not re.search(r"vacanc|recruit|advertis|भर्ती|रिक्ति", low) or not re.search(r"qualification|age|योग्यता|आयु", low) \
+            or re.search(r"admit card|answer key|result|fake news|corrigendum|merit list|revised|extension", low[:500] + " " + title.lower()):
+        return {"is_vacancy": False, "method": "rules"}
+    ld = None
+    for m in re.finditer(r"last date.{0,120}?" + DATE, t, re.I):
+        ld = _d(m) or ld
+    m = re.search(r"(?:as on|as of|reckoned (?:as )?on|calculated (?:as )?on)[^0-9]{0,30}" + DATE, t, re.I)
+    cut = _d(m) if m else None
+
+    def num(pat):
+        m = re.search("(?:" + pat + r")[^0-9]{0,40}(\d{2})\b", t, re.I)
+        v = int(m.group(1)) if m else None
+        return v if v and 18 <= v <= 65 else None
+
+    m = re.search(r"qualification|योग्यता", low)
+    w = low[m.start(): m.start() + 500] if m else low[:1500]
+    if re.search(r"post.?graduat|master", w): lvl = "postgraduate"
+    elif re.search(r"graduat|bachelor|degree", w): lvl = "graduate"
+    elif re.search(r"intermediate|12th|10\+2|higher secondary", w): lvl = "12th"
+    elif re.search(r"matric|10th|secondary", w): lvl = "10th"
+    else: lvl = "unknown"
+    if re.search(r"engineer|b\.?tech|llb|mbbs|nursing|agricultur|pharma|b\.?ed\b", w): disc = "other"
+    elif re.search(r"commerce|b\.?com|accountan", w): disc = "commerce"
+    elif re.search(r"any (stream|discipline|subject|faculty)|any recogni[sz]ed|recogni[sz]ed university|graduate in any", w): disc = "any"
+    else: disc = "unknown"
+    nm = re.search(r"(?:post of|recruitment (?:for|of|to)(?: the)?)\s+([A-Za-z][A-Za-z ()&/,-]{4,70})", t, re.I)
+    nv = re.search(r"(\d[\d,]*)\s+(?:vacanc|posts)", low)
+    url = re.search(r"https?://[^\s)>,]+", t)
+    return {"is_vacancy": True, "method": "rules", "department": source,
+            "location": "Bihar" if re.search(r"bihar|patna", low) else "",
+            "job_type": "contract" if re.search(r"contract|sanvida|संविदा|outsourc|ad.?hoc", low) else "government",
+            "last_date": ld, "age_cutoff": cut, "apply_url": url.group(0).rstrip(".") if url and not is_pdf(url.group(0)) else None,
+            "posts": [{"name": re.sub(r"^post of ", "", nm.group(1).strip(" ,-"), flags=re.I) if nm else title,
+                       "vacancies": int(nv.group(1).replace(",", "")) if nv else None,
+                       "qual_level": lvl, "qual_discipline": disc,
+                       "age_min": num(r"minimum age|min\.? age|न्यूनतम आयु"),
+                       "age_max_ur": num(r"maximum age|max\.? age|upper age limit|अधिकतम आयु"),
+                       "age_max_obc": num(r"\b(?:obc|e?bc|backward class\w*)\b")}]}
+
+
+def extract(text):
     r = requests.post("https://api.anthropic.com/v1/messages", timeout=120,
                       headers={"x-api-key": API, "anthropic-version": "2023-06-01"},
                       json={"model": "claude-haiku-5-5", "max_tokens": 1800,
@@ -106,20 +165,20 @@ def main():
             status.append({"source": s["name"], "ok": False, "error": str(e)[:120]})
 
     items = new + items
-    if API:
-        done = 0
-        for v in items:
-            if done >= MAXN:
-                break
-            if v.get("notice") or v.get("tries", 0) >= 2 or not is_pdf(v["url"]):
-                continue
-            done += 1
-            v["tries"] = v.get("tries", 0) + 1
-            try:
-                v["notice"] = extract(fetch(v["url"]).content)
-                v.pop("error", None)
-            except Exception as e:
-                v["error"] = str(e)[:100]
+    done, cap = 0, (MAXN if API else 80)
+    for v in items:
+        if done >= cap:
+            break
+        if v.get("notice") or v.get("tries", 0) >= 2 or not is_pdf(v["url"]):
+            continue
+        done += 1
+        v["tries"] = v.get("tries", 0) + 1
+        try:
+            text = pdf_text(fetch(v["url"]).content)
+            v["notice"] = extract(text) if API else parse_rules(text, v["title"], v["source"])
+            v.pop("error", None)
+        except Exception as e:
+            v["error"] = str(e)[:100]
     json.dump(items[:3000], open(vf, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump({"updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "api": bool(API),
                "sources": status}, open(os.path.join(DATA, "status.json"), "w", encoding="utf-8"),

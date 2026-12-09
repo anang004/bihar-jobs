@@ -106,7 +106,7 @@ function render(){
   $("list").innerHTML=rows.length?rows.map(({v,n,r,best,isBih})=>{
     const eligible=r.filter(x=>x.st==="ok"),show=(eligible.length?eligible:r).slice(0,3);
     const jt={government:"Sarkari",contract:"Contract",private:"Private"}[n.job_type]||"Sarkari";
-    return `<li><span class="tag ${best}">${best==="ok"?"Pakka eligible":"Check karein"}</span><span class="tag">${jt}</span>${isBih?'<span class="tag">Bihar</span>':""}${!v.seed&&(Date.now()-new Date(v.first_seen))<2*864e5?'<span class="tag new">NAYA</span>':""}
+    return `<li><span class="tag ${best}">${best==="ok"?(n.method==="rules"?"Shayad eligible":"Pakka eligible"):"Check karein"}</span><span class="tag">${jt}</span>${isBih?'<span class="tag">Bihar</span>':""}${!v.seed&&(Date.now()-new Date(v.first_seen))<2*864e5?'<span class="tag new">NAYA</span>':""}
     <div><a class="t" href="${esc(v.url)}" target="_blank" rel="noopener">${esc(n.department||v.source)}: ${esc(show.map(x=>x.p.name).join(", "))}</a></div>
     <div class="meta">${esc(v.source)} · last date: ${n.last_date||"notice dekhein"}${n.location?" · "+esc(n.location):""}${n.apply_url?` · <a href="${esc(n.apply_url)}" target="_blank" rel="noopener">Apply link</a>`:""}</div>
     <ul class="why">${show[0].why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></li>`}).join(""):'<li class="msg">Abhi koi match nahi mila. Details bharein ya filter badal kar dekhein.</li>';
@@ -116,7 +116,7 @@ Promise.all([fetch("data/vacancies.json").then(r=>r.json()),fetch("data/status.j
   const done=v.filter(x=>x.notice).length;
   $("upd").textContent=`Aakhri update: ${new Date(s.updated).toLocaleString("en-IN")} · ${v.length} notices, ${done} padhe gaye`;
   const w=[];
-  if(!s.api)w.push("Details nikalne ke liye ANTHROPIC_API_KEY abhi nahi judi hai.");
+  if(!s.api)w.push("Free mode: details shabdon ke pattern se nikali ja rahi hain, isliye kabhi galat ho sakti hain. Notice zaroor kholkar dekhein.");
   const bad=s.sources.filter(x=>!x.ok).map(x=>x.source);if(bad.length)w.push("Ye sites load nahi hui: "+bad.join(", "));
   $("warn").textContent=w.join(" ");
   render();
