@@ -1,10 +1,11 @@
 {
- "updated": "2026-12-08T20:20+00:00",
+ "updated": "2026-12-09T14:18+00:00",
+ "api": false,
  "sources": [
   {
    "source": "BPSC",
    "ok": true,
-   "new": 4
+   "new": 9
   },
   {
    "source": "BSSC",
@@ -19,17 +20,17 @@
   {
    "source": "BTSC",
    "ok": true,
-   "new": 0
+   "new": 2
   },
   {
    "source": "Bihar Sarkar Portal",
    "ok": true,
-   "new": 0
+   "new": 4
   },
   {
    "source": "Patna High Court",
    "ok": true,
-   "new": 0
+   "new": 3
   },
   {
    "source": "SSC",
