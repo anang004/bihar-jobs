@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T01:13+00:00",
+ "updated": "2026-12-12T04:29+00:00",
  "api": false,
  "sources": [
   {
@@ -24,8 +24,8 @@
   },
   {
    "source": "Bihar Sarkar Portal",
-   "ok": true,
-   "new": 0
+   "ok": false,
+   "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
   },
   {
    "source": "Patna High Court",
