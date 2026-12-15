@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T10:37+00:00",
+ "updated": "2026-12-15T13:23+00:00",
  "api": false,
  "sources": [
   {
@@ -29,8 +29,8 @@
   },
   {
    "source": "Patna High Court",
-   "ok": true,
-   "new": 0
+   "ok": false,
+   "error": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
   },
   {
    "source": "SSC",
