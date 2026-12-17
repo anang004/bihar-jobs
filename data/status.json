@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T09:40+00:00",
+ "updated": "2026-12-17T12:38+00:00",
  "api": false,
  "sources": [
   {
@@ -34,8 +34,8 @@
   },
   {
    "source": "SSC",
-   "ok": true,
-   "new": 0
+   "ok": false,
+   "error": "HTTPSConnectionPool(host='ssc.gov.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPS"
   },
   {
    "source": "NCS Portal",
