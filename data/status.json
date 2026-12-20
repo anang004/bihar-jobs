@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T00:31+00:00",
+ "updated": "2026-12-20T03:33+00:00",
  "api": false,
  "sources": [
   {
@@ -29,8 +29,8 @@
   },
   {
    "source": "Patna High Court",
-   "ok": false,
-   "error": "HTTPSConnectionPool(host='patnahighcourt.gov.in', port=443): Read timed out. (read timeout=40)"
+   "ok": true,
+   "new": 0
   },
   {
    "source": "SSC",
