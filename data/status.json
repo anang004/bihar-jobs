@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T06:39+00:00",
+ "updated": "2026-12-20T09:30+00:00",
  "api": false,
  "sources": [
   {
@@ -9,8 +9,8 @@
   },
   {
    "source": "BSSC",
-   "ok": false,
-   "error": "HTTPSConnectionPool(host='bssc.bihar.gov.in', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLEOFErro"
+   "ok": true,
+   "new": 0
   },
   {
    "source": "CSBC Bihar Police",
@@ -24,8 +24,8 @@
   },
   {
    "source": "Bihar Sarkar Portal",
-   "ok": false,
-   "error": "HTTPSConnectionPool(host='state.bihar.gov.in', port=443): Read timed out. (read timeout=40)"
+   "ok": true,
+   "new": 0
   },
   {
    "source": "Patna High Court",
