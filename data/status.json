@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T12:39+00:00",
+ "updated": "2026-12-20T15:31+00:00",
  "api": false,
  "sources": [
   {
@@ -14,8 +14,8 @@
   },
   {
    "source": "CSBC Bihar Police",
-   "ok": false,
-   "error": "HTTPSConnectionPool(host='csbc.bihar.gov.in', port=443): Read timed out. (read timeout=40)"
+   "ok": true,
+   "new": 0
   },
   {
    "source": "BTSC",
