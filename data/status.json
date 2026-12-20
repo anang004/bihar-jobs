@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T21:26+00:00",
+ "updated": "2026-12-20T00:31+00:00",
  "api": false,
  "sources": [
   {
@@ -19,13 +19,13 @@
   },
   {
    "source": "BTSC",
-   "ok": false,
-   "error": "HTTPSConnectionPool(host='btsc.bihar.gov.in', port=443): Read timed out. (read timeout=40)"
+   "ok": true,
+   "new": 0
   },
   {
    "source": "Bihar Sarkar Portal",
-   "ok": false,
-   "error": "HTTPSConnectionPool(host='state.bihar.gov.in', port=443): Read timed out. (read timeout=40)"
+   "ok": true,
+   "new": 0
   },
   {
    "source": "Patna High Court",
