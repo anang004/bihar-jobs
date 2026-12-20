@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T15:31+00:00",
+ "updated": "2026-12-20T18:41+00:00",
  "api": false,
  "sources": [
   {
@@ -9,8 +9,8 @@
   },
   {
    "source": "BSSC",
-   "ok": true,
-   "new": 0
+   "ok": false,
+   "error": "HTTPSConnectionPool(host='bssc.bihar.gov.in', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLEOFErro"
   },
   {
    "source": "CSBC Bihar Police",
