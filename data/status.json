@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T00:41+00:00",
+ "updated": "2026-12-28T03:51+00:00",
  "api": false,
  "sources": [
   {
@@ -19,8 +19,8 @@
   },
   {
    "source": "BTSC",
-   "ok": false,
-   "error": "HTTPSConnectionPool(host='btsc.bihar.gov.in', port=443): Read timed out. (read timeout=40)"
+   "ok": true,
+   "new": 0
   },
   {
    "source": "Bihar Sarkar Portal",
