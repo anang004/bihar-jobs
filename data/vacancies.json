@@ -1,5 +1,18 @@
 [
  {
+  "id": "b6f69185b33cfdd1",
+  "title": "Important Notices: Updated Examination Dates for Advt. No. 15/2026 -TRE 4.0 and Advt. No. 16/2026 AEDO",
+  "url": "https://bpsc.bihar.gov.in/wp-content/uploads/2025/06/Calendar-AEDO-TRE_4.pdf",
+  "source": "BPSC",
+  "first_seen": "2026-12-29",
+  "seed": false,
+  "tries": 1,
+  "notice": {
+   "is_vacancy": false,
+   "method": "rules"
+  }
+ },
+ {
   "id": "2726114005e24ca3",
   "title": "Important Notice: Integrated 72nd Combined (Preliminary) Competitive Examination.",
   "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-Integrated-72nd-Pre-CCE-Exam_BPSC-20261222-3umnvi.pdf",
